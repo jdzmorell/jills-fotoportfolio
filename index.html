@@ -49,11 +49,19 @@ nav a:hover,nav a.on{text-decoration:underline;text-decoration-color:var(--accen
 .lt .social a:hover{background:var(--accent);border-color:var(--accent);color:var(--navy)}
 /* Stage mit Polaroids */
 .stage{--pw:clamp(184px,24vw,320px);position:relative;z-index:0;isolation:isolate;height:clamp(720px,92vh,880px);overflow:hidden}
-.pile{position:relative;height:100%;max-width:1200px;margin:0 auto}
-.stage h1{position:absolute;left:var(--s3);bottom:var(--s4);z-index:1;margin:0;pointer-events:none;font-size:clamp(56px,11vw,168px)}
+.pile{position:relative;height:100%}
+.stage h1{position:absolute;left:max(var(--s3),calc((100% - 1200px)/2 + var(--s3)));bottom:var(--s4);z-index:1;margin:0;pointer-events:none;font-size:clamp(56px,11vw,168px)}
 .pol{position:absolute;z-index:2;width:calc(var(--pw)*var(--k,1));left:min(var(--x),calc(100% - var(--pw)*var(--k,1) - 8px));top:var(--y);background:var(--cream);padding:var(--s1) var(--s1) var(--s5);box-shadow:0 8px 32px rgba(0,0,0,.25);transform:rotate(var(--r));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s,box-shadow .2s}
 .pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block;pointer-events:none}
 .pol span{position:absolute;bottom:var(--s1);left:0;right:0;text-align:center;color:var(--navy);font-size:14px;line-height:24px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.hint{position:absolute;left:var(--s2);top:var(--s2);z-index:3;pointer-events:none;opacity:0;transform:translateY(-8px) rotate(-4deg);transition:opacity .4s,transform .4s}
+.hint.show{opacity:1;transform:rotate(-4deg)}
+.hint b{display:inline-block;background:var(--accent);color:var(--navy);font:700 14px/24px var(--body);text-transform:uppercase;letter-spacing:.08em;padding:var(--s1) var(--s2);border-radius:24px 24px 24px 0;white-space:nowrap}
+.hint svg{display:block;width:56px;height:64px;margin:4px 0 0 var(--s2);color:var(--navy);overflow:visible}
+.hint .o{stroke:var(--navy);stroke-width:8}.hint .i{stroke:var(--cream);stroke-width:3.5}
+.hint.show svg{animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(6px,6px)}}
+@media(max-width:600px){.hint{left:var(--s1);top:var(--s1)}.hint b{padding:var(--s1) 12px;letter-spacing:.04em}}
 .tick{background:var(--orange);color:var(--navy);overflow:hidden;white-space:nowrap;padding:var(--s2) 0;border-top:2px solid var(--navy);border-bottom:2px solid var(--navy)}
 .tk{display:inline-block;font-family:var(--head);font-size:24px;line-height:32px;animation:tick 90s linear infinite}
 .tk span span::after{content:"●";font-size:16px;margin:0 var(--s3)}
@@ -116,7 +124,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
   .row em{display:none}
 }
 @media(pointer:coarse){.pol{touch-action:pan-y}}
-@media(max-width:600px){.pol{left:min(var(--mx),calc(100% - var(--pw)*var(--k,1) - 8px));top:var(--my)}.big{grid-template-columns:1fr}}
+.row b.lg{font-size:clamp(32px,7.2vw,88px);overflow-wrap:anywhere;min-width:0}
+h1.lg{font-size:clamp(36px,7.4vw,92px);overflow-wrap:anywhere}
+@media(max-width:860px){.pol span.lg{font-size:12px;letter-spacing:.02em}}
+@media(min-width:601px) and (max-width:860px){.stage{height:clamp(600px,60vh,680px)}.pol[data-h=menschen]{--y:0%!important}.pol[data-h=tiere]{--x:22%!important;--y:6%!important}.pol[data-h=diverses]{--x:45%!important;--y:-1%!important}.pol[data-h=kontakt]{--x:70%!important;--y:14%!important}}
+
+@media(max-width:600px){.pol{left:min(var(--mx),calc(100% - var(--pw)*var(--k,1) - 8px));top:var(--my)}.big{grid-template-columns:1fr}.row b{font-size:clamp(32px,10.5vw,64px)}.row b.lg{font-size:clamp(18px,5.6vw,40px)}h1.lg{font-size:clamp(24px,7.4vw,40px)}.stage{height:clamp(720px,88vh,800px)}.row small{width:var(--s4)}.row i{font-size:32px}.pg h1{font-size:clamp(36px,11vw,72px)}.pg h1.lg{font-size:clamp(24px,7.4vw,40px)}}
 @media(hover:none){#pv,.vf{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.big img{filter:none;transform:none}.flash{display:none}}
 </style>
@@ -130,7 +143,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
 </defs></svg>
 <header class="lt"><div class="wrap">
   <a class="logo" href="#home" aria-label="Jill Morell – Startseite"><svg viewBox="0 0 543.47 283.46"><use href="#lg"/></svg></a>
-  <nav id="nav"><a href="#referenzen">Referenzen</a><a href="#menschen">Menschen</a><a href="#tiere">Tiere</a><a href="#diverses">Diverses</a><a href="#kontakt">Kontakt</a></nav>
+  <nav id="nav"><a href="#referenzen">Referenzen</a><a href="#menschen">Menschen</a><a href="#tiere">Tiere</a><a href="#diverses">Unterschiedliches</a><a href="#kontakt">Kontakt</a></nav>
   <button class="mbtn" aria-expanded="false" aria-controls="nav">Menü</button>
 </div></header>
 
@@ -144,7 +157,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
   <a class="row" href="#referenzen" data-i="0"><small>01</small><b>Referenzen</b><em>Brav gearbeitet</em><i>→</i></a>
   <a class="row" href="#menschen" data-i="1"><small>02</small><b>Menschen</b><em>Lächeln freiwillig</em><i>→</i></a>
   <a class="row" href="#tiere" data-i="2"><small>03</small><b>Tiere</b><em>Die ehrlichsten Models</em><i>→</i></a>
-  <a class="row" href="#diverses" data-i="3"><small>04</small><b>Diverses</b><em>Passt in keine Schublade</em><i>→</i></a>
+  <a class="row" href="#diverses" data-i="3"><small>04</small><b class="lg">Unterschiedliches</b><em>Passt in keine Schublade</em><i>→</i></a>
 </div></section>
 
 <section class="contact dk" id="kontakt-teaser"><div class="wrap"><svg class="sig" viewBox="0 0 273.46 278.59" role="img" aria-label="Signet"><use href="#sg"/></svg>
@@ -163,15 +176,18 @@ const cats={
 referenzen:{t:'Referenzen',c:'var(--orange)',i:'Hier wird gearbeitet: Verpackungen, Produkte und Aufträge. Brav, sauber, pünktlich.',n:['Produktshooting','Verpackung','Detail','Kampagne','Flat Lay','Making-of']},
 menschen:{t:'Menschen',c:'var(--pink)',i:'Porträts, Events und besondere Anlässe – echte Momente statt steifer Posen. Lächeln ist freiwillig.',n:['Porträt','Winterlicht','Event','Hochzeit','Urban','Backstage']},
 tiere:{t:'Tiere',c:'var(--navy)',i:'Wildtiere, Vögel und Haustiere – die ehrlichsten Models der Welt. Sie meckern nie über ihr Bild.',n:['Kojote','Möwen','Eichhörnchen','Reh','Vogelflug','Hund']},
-diverses:{t:'Diverses',c:'var(--orange)',i:'Landschaften, Pflanzen, Stadt und alles, was in keine Schublade passt.',n:['Segelboot','See','Wald','Skyline','Blüten','Abendrot']}};
+diverses:{t:'Unterschiedliches',c:'var(--orange)',i:'Landschaften, Pflanzen, Stadt und alles, was in keine Schublade passt.',n:['Segelboot','See','Wald','Skyline','Blüten','Abendrot']}};
 const sc=i=>{const b=P[i%3],c=P[(i+1)%3],d=P[(i+2)%3],h=H[i%6];
 const s=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 ${h}'><rect width='400' height='${h}' fill='${b}'/><circle cx='${90+(i*53)%220}' cy='${h*.3}' r='42' fill='#FFF0E3'/><path d='M0 ${h}V${h*.65}Q100 ${h*.45} 200 ${h*.65}T400 ${h*.6}V${h}Z' fill='${c}'/><path d='M0 ${h}V${h*.82}Q150 ${h*.7} 300 ${h*.85}T400 ${h*.8}V${h}Z' fill='${d}'/></svg>`;
 return 'data:image/svg+xml,'+encodeURIComponent(s)};
 const gal=h=>{const c=cats[h],k=Object.keys(cats),x=k.indexOf(h),pv=k[(x+3)%4],nx=k[(x+1)%4];
-return `<section class="pg"><div class="wrap"><span class="tag label">0${x+1} / 04</span><h1>${c.t}</h1><p class="lead-p" style="margin-bottom:48px">${c.i}</p><div class="big">${c.n.map((n,i)=>`<figure class="${i%3?'':'w'}"><img alt="Platzhalter ${n}" src="${sc(i+x*2)}" style="border-radius:${i%2?'0 64px 0 0':'0 0 0 64px'}"><figcaption>${n}</figcaption></figure>`).join('')}</div><div class="pn"><a href="#${pv}">← ${cats[pv].t}</a><a href="#${nx}">${cats[nx].t} →</a></div></div></section>`};
+return `<section class="pg"><div class="wrap"><span class="tag label">0${x+1} / 04</span><h1${c.t.length>12?' class="lg"':''}>${c.t}</h1><p class="lead-p" style="margin-bottom:48px">${c.i}</p><div class="big">${c.n.map((n,i)=>`<figure class="${i%3?'':'w'}"><img alt="Platzhalter ${n}" src="${sc(i+x*2)}" style="border-radius:${i%2?'0 64px 0 0':'0 0 0 64px'}"><figcaption>${n}</figcaption></figure>`).join('')}</div><div class="pn"><a href="#${pv}">← ${cats[pv].t}</a><a href="#${nx}">${cats[nx].t} →</a></div></div></section>`};
 const reveal=r=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});r.querySelectorAll('.big img').forEach(i=>io.observe(i))};
 function build(){const st=document.getElementById('stage');
-st.insertAdjacentHTML('beforeend',[[sc(2),'Referenzen','referenzen',0,8,0,1,-5,1],[ME,'Kontakt','kontakt',22,2,44,3,3,1.15],[sc(5),'Menschen','menschen',50,12,0,28,-4,1],[sc(3),'Tiere','tiere',76,2,46,33,5,1],[sc(7),'Diverses','diverses',76,52,22,59,-6,1]].map(([src,l,h,x,y,mx,my,r,k])=>`<div class="pol" data-h="${h}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--r:${r}deg;--k:${k}"><img alt="${src===ME?'Jill Morell mit Kamera':''}" src="${src}"><span>${l}</span></div>`).join(''));
+st.insertAdjacentHTML('beforeend',[[sc(5),'Menschen','menschen',-2,-2,0,2,4,1],[sc(3),'Tiere','tiere',25,9,46,5,5,1],[sc(7),'Unterschiedliches','diverses',52,-2,0,34,-6,1],[ME,'Kontakt','kontakt',76,28,52,42,3,1.15]].map(([src,l,h,x,y,mx,my,r,k])=>`<div class="pol" data-h="${h}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--r:${r}deg;--k:${k}"><img alt="${src===ME?'Jill Morell mit Kamera':''}" src="${src}"><span${l.length>12?' class="lg"':''}>${l}</span></div>`).join(''));
+const kp=st.querySelector('.pol[data-h="kontakt"]'),hn=document.createElement('div');hn.className='hint';hn.setAttribute('aria-hidden','true');hn.innerHTML='<b>Polaroids<br>beweglich</b><svg viewBox="0 0 56 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="o"><path d="M8 2C4 26 18 46 42 54"/><path d="M30 58l13-4-7-12"/></g><g class="i"><path d="M8 2C4 26 18 46 42 54"/><path d="M30 58l13-4-7-12"/></g></svg>';kp.appendChild(hn);
+const t1=setTimeout(()=>hn.classList.add('show'),700),t2=setTimeout(()=>hn.classList.remove('show'),5700);
+st.addEventListener('pointerdown',e=>{if(e.target.closest('.pol')){clearTimeout(t1);clearTimeout(t2);hn.classList.remove('show')}},true);
 let z=10;st.querySelectorAll('.pol').forEach(p=>{let ox,oy,sx,sy,mv=0;
 p.onpointerdown=e=>{p.setPointerCapture(e.pointerId);const r=p.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;sx=e.clientX;sy=e.clientY;mv=0;p.style.zIndex=++z;p.classList.add('drag')};
 p.onpointermove=e=>{if(!p.hasPointerCapture(e.pointerId))return;const sr=st.getBoundingClientRect();if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)mv=1;p.style.left=(e.clientX-sr.left-ox)+'px';p.style.top=(e.clientY-sr.top-oy)+'px'};
