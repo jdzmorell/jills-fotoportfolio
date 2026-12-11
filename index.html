@@ -96,8 +96,8 @@ h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.02em}
 .foot{padding:var(--s4) 0;font-size:14px;line-height:24px;border-top:2px solid var(--cream)}
 .foot .wrap{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
 @media(max-width:600px){.top{padding:var(--s6) 0 var(--s4)}.screen{padding:var(--s3) var(--s2)}.card{box-shadow:0 4px 0 var(--accent);border-radius:16px}.ctl{padding:8px}.ctl .g{gap:8px}.ctl button{width:54px;height:54px;font-size:13px}
-  .prev canvas{width:152px;height:116px}.grp{gap:6px}.grp>button{padding:6px;font-size:12px}.grp canvas.t{width:40px;height:63px}.grp#o-w>button{width:96px;min-height:124px}.grp canvas.w{width:48px;height:63px}
-  .grid.maps{grid-template-columns:repeat(2,1fr)}.grid>button{font-size:12px}.grid.diffs>button{padding:12px 4px}}
+  .prev canvas{width:152px;height:116px}.grp{gap:6px}.grp>button{padding:6px;font-size:14px}.grp canvas.t{width:40px;height:63px}.grp#o-w>button{width:96px;min-height:124px}.grp canvas.w{width:48px;height:63px}
+  .grid.maps{grid-template-columns:repeat(2,1fr)}.grid>button{font-size:14px}.grid.diffs>button{padding:12px 4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -196,6 +196,16 @@ h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.02em}
 </footer>
 
 <script>
+(function(){const P=CanvasRenderingContext2D.prototype,d=Object.getOwnPropertyDescriptor(P,'font');
+window.__rawFont=function(c,v){d.set.call(c,v)};
+Object.defineProperty(P,'font',{configurable:true,get(){return d.get.call(this)},set(v){
+ const cv=this.canvas;
+ if(cv&&cv.width===480&&cv.clientWidth&&cv.clientWidth<430&&v.indexOf('monospace')<0){
+  const sc=cv.clientWidth/480,f=Math.min(1.8,Math.max(1,1.05/sc));
+  v=v.replace(/^(\s*)(\d+(?:\.\d+)?)px/,(m,a,n)=>{n=+n;return n>=7&&n<=12?a+(n*f).toFixed(1)+'px':m});
+ }
+ d.set.call(this,v)}})})();
+
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s);
@@ -1305,6 +1315,7 @@ function typed(c,txt,key,T0,st){
   const n=Math.min(txt.length,Math.floor((T0-st.t0)*34));
   if(n>st.n){if(txt[n-1]!==' ')sfx('type');st.n=n}
   c.fillStyle='rgba(20,24,44,.85)';c.fillRect(0,240,W,30);c.fillStyle=CREAM;c.font='10px "Archivo Black",sans-serif';c.textAlign='left';c.textBaseline='middle';
+  {let fs=parseFloat(c.font.match(/(\d+(?:\.\d+)?)px/)[1]);while(c.measureText(txt).width>W-20&&fs>6){fs-=.5;window.__rawFont(c,fs+'px "Archivo Black",sans-serif')}}
   const full=c.measureText(txt).width,x0=W/2-full/2;
   c.fillText(txt.slice(0,n),x0,255);
   if(n<txt.length||Math.floor(T0*2)%2){const w=c.measureText(txt.slice(0,n)).width;c.fillRect(Math.round(x0+w+1),249,5,12)}
