@@ -39,9 +39,10 @@ h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.02em}
 .pmenu{position:absolute;inset:0;z-index:5;background:rgba(28,37,68,.92);display:flex;align-items:center;justify-content:center;text-align:center;line-height:32px;padding:var(--s3)}
 .pmenu[hidden]{display:none}
 .pmenu [hidden]{display:none}
-.pmenu h3{font-family:var(--head);font-weight:400;font-size:clamp(28px,5vw,48px);line-height:1.1;color:var(--accent);margin-bottom:var(--s2)}
+.pmenu h3{font-family:var(--head);font-weight:400;font-size:clamp(28px,5vw,48px);line-height:1.1;color:var(--accent);margin-bottom:var(--s4)}
 .pmenu p{color:var(--cream);font-size:16px;line-height:24px;margin:0 auto var(--s3);max-width:360px}
 .pcol{display:flex;flex-direction:column;gap:var(--s2);align-items:center}
+.pcol .btn{width:272px;max-width:100%;text-align:center;padding-left:var(--s2);padding-right:var(--s2)}
 .screen h3{font-family:var(--head);font-weight:400;font-size:clamp(28px,5.4vw,56px);line-height:1.1;color:var(--accent);margin-bottom:var(--s2)}
 .screen p{line-height:32px;margin:0 auto var(--s3);max-width:520px}
 .pix{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
@@ -206,7 +207,7 @@ const HAIRC=[['Braun','#5A3A22'],['Schwarz','#14182C'],['Blond','#E8C25A'],['Rot
 const HAIRL=['Kurz','Schulter','Mittel','Lang'];
 const OUTN=['Hoodie','Krieger','Halbling','Ninja'];
 const WEAP=[['Kamera','mit Blitz'],['Pinsel','mit Farbklecks'],['Hammer','mit Sturmangriff']];
-const cfg={hl:1,hc:0,o:0,oc:0,w:0,wc:2,map:0,df:1};
+const cfg={hl:1,hc:4,o:0,oc:0,w:0,wc:2,map:0,df:1};
 const REAL={hl:1,hc:0,o:4,oc:0,w:3,wc:0};
 
 function shade(h,f){
@@ -1231,7 +1232,15 @@ function room(c,T,has,glow){
   c.fillStyle='#14182C';c.fillRect(0,232,W,38);c.fillStyle='#232B55';c.fillRect(0,232,W,3);
   c.fillStyle=CREAM;c.fillRect(28,48,76,66);c.fillStyle='#FFB58A';c.fillRect(32,52,68,58);c.fillStyle='#FFD7A8';c.fillRect(32,52,68,22);
   c.fillStyle=CREAM;c.fillRect(65,52,2,58);c.fillRect(32,80,68,2);c.fillStyle='#FFF3A8';c.beginPath();c.arc(84,68,7,0,7);c.fill();
-  c.fillStyle='#FB556E';c.fillRect(400,60,44,32);c.fillStyle=CREAM;c.fillRect(403,63,38,26);c.fillStyle='#8B5CF6';c.fillRect(403,80,38,9);
+  c.fillStyle='#FB556E';c.fillRect(400,60,44,32);
+  c.fillStyle='#8EC5FF';c.fillRect(403,63,38,26);c.fillStyle='#FFD7A8';c.fillRect(403,76,38,6);
+  c.fillStyle='#FFE27A';c.beginPath();c.arc(432,69,3.5,0,7);c.fill();
+  c.fillStyle=CREAM;c.fillRect(406,67,8,2);c.fillRect(408,66,5,2);
+  c.fillStyle='#6B54C9';c.beginPath();c.moveTo(403,82);c.lineTo(414,70);c.lineTo(425,82);c.closePath();c.fill();
+  c.fillStyle='#4A3A9A';c.beginPath();c.moveTo(418,82);c.lineTo(428,73);c.lineTo(441,82);c.lineTo(441,82);c.closePath();c.fill();
+  c.fillStyle=CREAM;c.fillRect(413,70,3,2);
+  c.fillStyle='#46C28C';c.fillRect(403,81,38,8);c.fillStyle='#7DE08D';c.fillRect(403,81,38,2);c.fillStyle='#2E9D68';c.fillRect(403,86,38,3);
+  c.fillStyle='#FB556E';c.fillRect(410,84,1,1);c.fillStyle=GOLD;c.fillRect(420,85,1,1);c.fillRect(432,83,1,1);
   c.fillStyle='#7A4B28';c.fillRect(420,206,22,26);c.fillStyle='#3CC7B5';c.fillRect(414,186,8,22);c.fillRect(424,178,8,30);c.fillRect(434,190,8,18);
   c.fillStyle='#C9A06A';c.fillRect(170,200,210,10);c.fillStyle='#A87E4C';c.fillRect(176,210,8,22);c.fillRect(366,210,8,22);
   /* Rahmen des Reliktes */
