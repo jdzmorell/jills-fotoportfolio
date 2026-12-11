@@ -708,12 +708,29 @@ function mapThumb(c,m,i){
   if(i===5){c.fillStyle='#2A1F5E';for(let x=0;x<120;x+=14){const hh=24+(x*7)%24;c.fillRect(x,60-hh,12,hh)}c.fillStyle='#FFD23F';for(let x=3;x<120;x+=14)c.fillRect(x,34+(x*3)%18,2,2);drawHeroSil(c,86,20,0,'#10163A');c.fillStyle='rgba(255,243,168,.25)';c.beginPath();c.moveTo(30,60);c.lineTo(26,0);c.lineTo(44,0);c.fill()}
   c.fillStyle=m.gt;c.fillRect(0,60,120,8);c.fillStyle=m.gb;c.fillRect(0,64,120,4);
 }
+function drawLobby(c,T){
+  const F=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+  F(0,0,64,44,'#2B3A7A');for(let x=0;x<64;x+=8)F(x,0,4,44,'#2F3F86');
+  F(0,0,64,2,'#1C2544');F(0,34,64,10,'#1F2A5E');F(0,34,64,1,'#F15A16');F(0,35,64,1,'#FFB58A');
+  /* Fenster */
+  F(5,7,15,14,CREAM);F(6,8,13,12,'#FFB58A');F(6,8,13,5,'#FFD7A8');F(12,8,1,12,CREAM);F(6,14,13,1,CREAM);F(15,10,3,3,'#FFF3A8');F(4,21,17,1,'#C9B2A0');
+  /* Rahmen mit goldenem Pixel */
+  const gl=.25+Math.sin(T*3)*.1;c.fillStyle='rgba(255,210,63,'+gl+')';c.beginPath();c.arc(32,12,9,0,7);c.fill();
+  F(27,6,11,13,'#F5B921');F(28,7,9,11,'#14182C');F(31,11,3,3,'#FFD23F');F(31,11,1,1,'#FFF3A8');
+  /* Poster */
+  F(44,7,11,13,'#FB556E');F(45,8,9,11,'#1C2544');F(47,12,5,3,'#C9D2EE');F(46,13,2,2,'#C9D2EE');F(51,13,2,2,'#C9D2EE');F(49,10,1,1,'#FFD23F');F(50,16,1,1,'#3CC7B5');
+  /* Pflanze */
+  F(53,38,7,6,'#7A4B28');F(52,37,9,2,'#9A6A3B');F(54,29,2,9,'#3CC7B5');F(57,26,2,12,'#3CC7B5');F(51,32,2,5,'#2E9D88');F(59,31,2,6,'#2E9D88');
+  /* Boden */
+  F(0,44,64,5,'#8A5A33');F(0,44,64,1,'#A87040');for(let x=6;x<64;x+=11)F(x,45,1,4,'#6B4425');
+  c.globalAlpha=.8;F(6,45,34,3,'#FB556E');c.globalAlpha=1;F(6,45,34,1,'#FFB3C0');
+}
 let pvOn=false;
 function pvLoop(ts){
   const a=$('#s-create').classList.contains('on'),b2=$('#s-gear').classList.contains('on');
   if(!a&&!b2){pvOn=false;return}
   const T=ts/1000,c=(a?$('#pv'):$('#pv2')).getContext('2d'),w=cfg.w,wc=COLS[cfg.wc][1];
-  c.clearRect(0,0,64,49);c.fillStyle='#FFD9BF';c.fillRect(0,44,64,5);c.fillStyle='#F7C3A0';c.fillRect(0,44,64,1);
+  c.clearRect(0,0,64,49);drawLobby(c,T);
   const u=T%2.6;let att=0,dx=0;
   if(u>.5&&u<1.05){const f=(u-.5)/.55;att=f<.35?f/.35:1-(f-.35)/.65}
   if(w===2&&u>.5&&u<1.1){const f=(u-.5)/.6;dx=Math.sin(f*Math.PI)*16;att=1;if(Math.floor(u*30)%2){c.fillStyle=CREAM;c.fillRect(Math.round(18+dx-8),43-(Math.floor(u*50)%6),2,2)}}
@@ -733,8 +750,8 @@ function refresh(){
   $('#o-df').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',cfg.df===i));
   for(const m of mapT){m.c.save();mapThumb(m.c,MAPS[m.i],m.i);m.c.restore();m.b.setAttribute('aria-pressed',cfg.map===m.i)}
   for(const id of ['#pv','#pv2']){
-    const c=$(id).getContext('2d');c.clearRect(0,0,42,49);
-    c.fillStyle='#FFD9BF';c.fillRect(0,44,42,5);c.fillStyle='#F7C3A0';c.fillRect(0,44,42,1);
+    const c=$(id).getContext('2d');c.clearRect(0,0,64,49);
+    drawLobby(c,0);
     drawChar(c,15,46,1,0,false,cfg,0);
   }
   if(!pvOn&&($('#s-create').classList.contains('on')||$('#s-gear').classList.contains('on'))){pvOn=true;requestAnimationFrame(pvLoop)}
