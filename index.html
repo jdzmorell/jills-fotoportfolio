@@ -208,7 +208,8 @@ const HAIRL=['Kurz','Schulter','Mittel','Lang'];
 const OUTN=['Hoodie','Krieger','Halbling','Ninja'];
 const WEAP=[['Kamera','mit Blitz'],['Pinsel','mit Farbklecks'],['Hammer','mit Sturmangriff']];
 const cfg={hl:1,hc:4,o:0,oc:0,w:0,wc:2,map:0,df:1};
-const REAL={hl:1,hc:0,o:4,oc:0,w:3,wc:0};
+const DEF={...cfg};
+const REAL={hl:1,hc:4,o:4,oc:0,w:3,wc:0};
 
 function shade(h,f){
   const n=parseInt(h.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;const m=f<0?0:255,k=Math.abs(f);
@@ -235,7 +236,7 @@ function drawChar(c,x,y,face,ph,air,cf,att,glow){
   leg(-5,l1);leg(1,l2);
   const arm=[oc,SKIN,CREAM,oc,SKIN][o];
   R(-7,-15,2,6,arm);R(-7,-9,2,1,SKIN);
-  if(o===4){R(-5,-16,10,9,'#14182C');R(-7,-15,2,3,'#14182C');R(3,-15,3,3,'#14182C');R(-3,-14,6,6,'#2A2E45');R(-2,-13,4,4,GOLD);R(-1,-12,1,1,'#FFF3A8');R(-5,-7,10,1,'#0B0D1A')}
+  if(o===4){R(-5,-16,10,9,'#14182C');R(-7,-15,2,3,'#14182C');R(3,-15,3,3,'#14182C');R(-3,-14,6,3,'#C9D2EE');R(-4,-12,2,3,'#C9D2EE');R(2,-12,2,3,'#C9D2EE');R(-2,-13,1,2,'#14182C');R(-3,-12,3,1,'#14182C');R(1,-13,1,1,'#FB556E');R(2,-12,1,1,GOLD);R(-5,-7,10,1,'#0B0D1A')}
   if(o===0){R(-5,-16,10,8,oc);R(-4,-16,8,1,od);R(-2,-11,5,2,od)}
   if(o===1){R(-5,-16,10,8,SKIN);R(-5,-9,10,6,oc);R(-5,-9,10,1,od);R(-5,-11,10,2,'#6B4A2B');R(-1,-11,2,2,GOLD);
     R(-5,-17,5,4,'#8A6A4F');R(-6,-16,3,3,'#A68A66');R(-4,-14,1,1,CREAM);R(0,-15,1,5,'#6B4A2B');R(1,-14,1,1,'#6B4A2B');R(2,-13,1,1,'#6B4A2B');R(-1,-13,1,1,SKIN);
@@ -611,7 +612,7 @@ function startScene(c,w,h,t){
   c.fillStyle='#7DE08D';c.fillRect(0,h-10,w,3);c.fillStyle='#2B3A7A';c.fillRect(0,h-7,w,7);
   drawDragon(c,((t*14)%(w+80))-50,22+Math.sin(t*2)*3,t,'#1C2236',Math.floor(t)%3===0,'#7DF9FF');
   drawDino(c,128,h-7,-1,t,'#7DD16B');
-  drawChar(c,w/2-14,h-7,1,0,false,cfg,0);
+  drawChar(c,w/2-14,h-7,1,0,false,DEF,0);
   const p=1+Math.sin(t*5)*.4;c.fillStyle='rgba(255,210,63,.35)';c.beginPath();c.arc(w-26,h-26,8*p,0,7);c.fill();
   c.fillStyle=GOLD;c.fillRect(w-30,h-30,8,8);c.fillStyle='#FFF3A8';c.fillRect(w-29,h-29,3,3);
 }
